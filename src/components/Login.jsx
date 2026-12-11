@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import axios from 'axios';
+import { getApiErrorMessage } from '../services/apiClient';
+import { loginUser } from '../services/authApi';
 
-function Login() {
+function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
@@ -9,13 +10,12 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:8080/api/users/login', {
-        email,
-        password
-      });
-      setMessage('Login successful! Welcome, ' + response.data.name);
+      const loggedInUser = await loginUser({ email, password });
+      const displayName = loggedInUser?.fullName || loggedInUser?.name || loggedInUser?.email || 'User';
+      setMessage('Login successful! Welcome, ' + displayName);
+      onLoginSuccess?.(loggedInUser);
     } catch (error) {
-      setMessage(error.response?.data || 'Login failed!');
+      setMessage(getApiErrorMessage(error, 'Login failed!'));
     }
   };
 

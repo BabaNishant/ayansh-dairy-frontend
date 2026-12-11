@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import axios from 'axios';
+import { getApiErrorMessage } from '../services/apiClient';
+import { registerUser } from '../services/authApi';
 
-function JaiShreeGanesh() {
+function JaiShreeGanesh({ onRegisterSuccess }) {
   const [fullName, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -14,22 +15,22 @@ function JaiShreeGanesh() {
     try {
       console.log("Sending registration request...", { fullName, email, password });
       
-      const response = await axios.post('http://localhost:8080/api/users/register', {
+      const createdUser = await registerUser({
         fullName,
         email,
         password
       });
       
-      console.log("Response received:", response.data);
+      console.log("Response received:", createdUser);
       
       // Safe check taaki crash na ho
-      const userId = response.data?.id || 'Success';
+      const userId = createdUser?.id || 'Success';
       setMessage('Registration successful! User ID: ' + userId);
+      onRegisterSuccess?.(createdUser);
       
     } catch (error) {
       console.error("Registration error:", error);
-      const errorMsg = error.response?.data || error.message || 'Registration failed!';
-      setMessage(typeof errorMsg === 'string' ? errorMsg : 'Registration failed!');
+      setMessage(getApiErrorMessage(error, 'Registration failed!'));
     }
   };
 

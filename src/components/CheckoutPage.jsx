@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { DAIRY_PRODUCTS } from '../data/dairyProducts';
+import { getApiErrorMessage } from '../services/apiClient';
+import { createOrder } from '../services/orderApi';
 import './CheckoutPage.css';
 
-function CheckoutPage({ cart, user = null, onBackToCatalog, onNavigateAuth }) {
-  const [customerName, setCustomerName] = useState(user?.name || '');
+function CheckoutPage({ cart, products = DAIRY_PRODUCTS, user = null, onBackToCatalog, onNavigateAuth }) {
+  const [customerName, setCustomerName] = useState(user?.fullName || user?.name || '');
   const [phone, setPhone] = useState('');
   const [country, setCountry] = useState('India');
   const [pinCode, setPinCode] = useState('');
@@ -15,8 +17,8 @@ function CheckoutPage({ cart, user = null, onBackToCatalog, onNavigateAuth }) {
   let totalAmount = 0;
 
   // Simple 'for' loop se sirf wahi products nikalte hain jinki quantity > 0 hai
-  for (let i = 0; i < DAIRY_PRODUCTS.length; i++) {
-    const product = DAIRY_PRODUCTS[i];
+  for (let i = 0; i < products.length; i++) {
+    const product = products[i];
     const qty = cart[product.id] || 0;
 
     if (qty > 0) {
@@ -71,20 +73,7 @@ function CheckoutPage({ cart, user = null, onBackToCatalog, onNavigateAuth }) {
         items: orderItems,
       };
 
-      const response = await fetch('http://localhost:8080/api/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(orderPayload),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || 'Order save nahi ho paya');
-      }
-
-      const savedOrder = await response.json();
+      const savedOrder = await createOrder(orderPayload);
       console.log('Saved in MySQL:', savedOrder);
       alert(`Order #${savedOrder.id} save ho gaya! Total: ₹${savedOrder.totalAmount}`);
 
@@ -95,7 +84,7 @@ function CheckoutPage({ cart, user = null, onBackToCatalog, onNavigateAuth }) {
       }
     } catch (error) {
       console.error('Order submit error:', error);
-      alert(`Error: ${error.message}`);
+      alert(`Error: ${getApiErrorMessage(error, 'Order save nahi ho paya')}`);
     } finally {
       setIsSubmitting(false);
     }

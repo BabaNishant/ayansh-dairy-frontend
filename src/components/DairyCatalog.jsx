@@ -3,7 +3,7 @@ import { DAIRY_PRODUCTS } from '../data/dairyProducts';
 import ProductCard from './ProductCard';
 
 // 'user' baad mein login se aayega; abhi nahi aaya toh null rahega
-function DairyCatalog({ user = null, onProceedToCheckout = () => {} }) {
+function DairyCatalog({ user = null, products = DAIRY_PRODUCTS, onProceedToCheckout = () => {} }) {
   // Cart mein store hoga: { productId: quantity }, jaise { 1: 2, 4: 1 }
   const [cart, setCart] = useState({});
 
@@ -13,6 +13,7 @@ function DairyCatalog({ user = null, onProceedToCheckout = () => {} }) {
     // Pehle purani cart ki values naye object mein copy karte hain
     for (const id in cart) {
       updatedCart[id] = cart[id];
+      console.log(updatedCart[id]);
     }
 
     // Agar product pehle se hai toh +1 karo, warna 1 se start karo
@@ -47,8 +48,8 @@ function DairyCatalog({ user = null, onProceedToCheckout = () => {} }) {
   let selectedCount = 0;
   const cards = [];
 
-  for (let i = 0; i < DAIRY_PRODUCTS.length; i++) {
-    const product = DAIRY_PRODUCTS[i];
+  for (let i = 0; i < products.length; i++) {
+    const product = products[i];
     const qty = cart[product.id] || 0;
 
     if (qty > 0) {

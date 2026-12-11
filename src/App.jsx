@@ -1,20 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DairyCatalog from './components/DairyCatalog';
 import CheckoutPage from './components/CheckoutPage';
 import Login from './components/Login';
 import JaiShreeGanesh from './components/JaiShreeGanesh';
+import { DAIRY_PRODUCTS } from './data/dairyProducts';
+import { fetchProducts } from './services/productApi';
 
 function App() {
   // Default view 'farm' rakha hai taaki main page Ayansh Dairy Farm khule
   const [activeView, setActiveView] = useState('farm');
   const [checkoutCart, setCheckoutCart] = useState({});
+  const [user, setUser] = useState(null);
+  const [products, setProducts] = useState(DAIRY_PRODUCTS);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchProducts({ inStock: true })
+      .then((backendProducts) => {
+        if (isMounted && backendProducts.length > 0) {
+          setProducts(backendProducts);
+        }
+      })
+      .catch((error) => {
+        console.warn('Using local catalog fallback:', error.message);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleNavigateAuth = (mode) => {
     if (mode === 'login') {
       setActiveView('login');
     } else {
-      // Agar alag Register component ho toh yahan switch kar sakte hain
-      setActiveView('login');
+      setActiveView('game');
     }
   };
 
@@ -66,6 +85,8 @@ function App() {
       {/* Active view ke hisaab se component dikhana */}
       {activeView === 'farm' && (
         <DairyCatalog
+          user={user}
+          products={products}
           onProceedToCheckout={(selectedCart) => {
             setCheckoutCart(selectedCart);
             setActiveView('checkout');
@@ -76,15 +97,32 @@ function App() {
       {activeView === 'checkout' && (
         <CheckoutPage
           cart={checkoutCart}
+          products={products}
+          user={user}
           onBackToCatalog={() => setActiveView('farm')}
           onNavigateAuth={handleNavigateAuth}
         />
       )}
 
-      {activeView === 'login' && <Login />}
-      {activeView === 'game' && <JaiShreeGanesh />}
+      {activeView === 'login' && (
+        <Login
+          onLoginSuccess={(loggedInUser) => {
+            setUser(loggedInUser);
+          }}
+        />
+      )}
+      {activeView === 'game' && (
+        <JaiShreeGanesh
+          onRegisterSuccess={(registeredUser) => {
+            setUser(registeredUser);
+          }}
+        />
+      )}
     </div>
   );
+  function trytest() {
+    console.log("Test function called");
+  }
 }
 
 export default App;
