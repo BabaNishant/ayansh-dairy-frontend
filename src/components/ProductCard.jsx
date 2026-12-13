@@ -20,7 +20,6 @@ function ProductCard({ product, quantity, onAdd, onRemove }) {
         <strong>{product.name}</strong>
         <div style={{ fontSize: '13px', color: '#555' }}>
           {product.unit} — ₹{product.price}<br/>
-          {product.brand} - {product.perishable ? 'Perishable' : 'Non-Perishable'}
         </div>
       </div>
 

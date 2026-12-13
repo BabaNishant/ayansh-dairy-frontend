@@ -108,6 +108,9 @@ function DairyCatalog({ user = null, products = DAIRY_PRODUCTS, onProceedToCheck
             marginTop: '10px',
             padding: '8px 14px',
             cursor: selectedCount === 0 ? 'not-allowed' : 'pointer',
+            fontWeight: 'bold',
+            color: 'gold',
+            backgroundColor: 'purple',   
           }}
         >
           Proceed to Checkout

@@ -21,7 +21,6 @@ export async function fetchProducts({ category, inStock } = {}) {
   return response.data.map((product) => ({
     ...product,
     unit: product.unit || product.unitLabel || "",
-    brand: product.brand || product.category || "Ayansh",
     perishable: typeof product.perishable === "boolean" ? product.perishable : true,
   }));
 }
