@@ -52,6 +52,9 @@ function App() {
         }}
       />
       <h1>Ayansh Dairy Farm</h1>
+      {/*Array.from({ length: 5 }).map((j, index) => (
+        <h1 key={index}>Ayansh Dairy Farm</h1>
+      ))*/}
 
       {/* Simple navigation buttons */}
       <div style={{ marginBottom: '20px' }}>

@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
+const rawBaseUrl =
+  import.meta.env.VITE_API_BASE_URL || "https://ayansh-dairy-backend.onrender.com/api";
 export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, "");
 
 /**
