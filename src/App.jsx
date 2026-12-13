@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import BackgroundAudio from './components/BackgroundAudio';
 import DairyCatalog from './components/DairyCatalog';
 import CheckoutPage from './components/CheckoutPage';
 import Login from './components/Login';
@@ -39,6 +40,7 @@ function App() {
 
   return (
     <div style={{ textAlign: 'center', marginTop: '30px', fontFamily: 'Arial', color: 'goldenrod', padding: '0 16px' }}>
+      <BackgroundAudio src="/Lagayi%20Dinhi%20Choliya%20Ke%20Hook_320(KoshalWorld.Com).mp3" />
       {/* Farm Logo */}
       <img
         src="/FarmLogo.png"
