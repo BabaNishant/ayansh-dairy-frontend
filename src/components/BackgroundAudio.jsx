@@ -72,7 +72,7 @@ function BackgroundAudio({ src = '/song.mp3', volume = 0.5 }) {
           style={{
             position: 'fixed',
             right: '16px',
-            bottom: '16px',
+            bottom: '68px',
             zIndex: 1000,
             padding: '10px 14px',
             borderRadius: '999px',
