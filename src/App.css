@@ -11,6 +11,7 @@
   &:hover {
     border-color: var(--accent-border);
   }
+
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -42,8 +43,7 @@
     z-index: 1;
     top: 34px;
     height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
   }
 
   .vite {
@@ -51,8 +51,7 @@
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
   }
 }
 
@@ -75,9 +74,10 @@
   border-top: 1px solid var(--border);
   text-align: left;
 
-  & > div {
+  &>div {
     flex: 1 1 0;
     padding: 32px;
+
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
@@ -130,6 +130,7 @@
     &:hover {
       box-shadow: var(--shadow);
     }
+
     .button-icon {
       height: 18px;
       width: 18px;
@@ -156,6 +157,7 @@
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
+
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -177,8 +179,209 @@
     left: 0;
     border-left-color: var(--border);
   }
+
   &::after {
     right: 0;
     border-right-color: var(--border);
+  }
+}
+
+/* =================================
+   VA BRIGADE CINEMATIC INTRO
+================================= */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: radial-gradient(circle,
+      #650909 0%,
+      #400000 60%,
+      #180000 100%);
+
+  animation: introFadeOut 2.7s ease forwards;
+}
+
+/* Circular VA Brigade emblem */
+.intro-emblem {
+  width: min(75vw, 380px);
+  height: auto;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 25px rgba(255, 190, 60, 0.55));
+
+  animation: emblemSpin 2.7s ease-in-out forwards;
+}
+
+/* Fast rotation followed by a stable hold */
+@keyframes emblemSpin {
+  0% {
+    transform: rotate(0deg) scale(0.7);
+  }
+
+  58% {
+    transform: rotate(1080deg) scale(1.05);
+  }
+
+  65% {
+    transform: rotate(1080deg) scale(1);
+  }
+
+  100% {
+    transform: rotate(1080deg) scale(1);
+  }
+}
+
+/* Fade away after logo settles */
+@keyframes introFadeOut {
+
+  0%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* =================================
+   AYANSH DAIRY FARM CATALOG
+================================= */
+
+.dairy-catalog {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #087ED0;
+}
+
+.catalog-header {
+  padding: 12px 10px 18px;
+  text-align: center;
+}
+
+.catalog-header h2 {
+  color: #087ED0;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.catalog-header p {
+  color: #087C25;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.catalog-divider {
+  width: 65%;
+  height: 3px;
+  background: #F9BD24;
+  margin: 15px auto 0;
+  border-radius: 10px;
+}
+
+.catalog-user {
+  background: #FFF1D6;
+  color: #087C25;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.catalog-products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-summary {
+  margin-top: 22px;
+  padding: 18px;
+  background: #FFF1D6;
+  border: 2px solid #F9BD24;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.cart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #087ED0;
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.cart-count {
+  background: #087C25;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #087ED0;
+  font-size: 18px;
+}
+
+.cart-total strong {
+  color: #087C25;
+  font-size: 23px;
+}
+
+.cart-details {
+  color: #087ED0;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.checkout-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #087ED0;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.checkout-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.checkout-button:disabled {
+  background: #087ED0;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .catalog-header h2 {
+    font-size: 22px;
+  }
+
+  .cart-summary {
+    padding: 14px;
   }
 }

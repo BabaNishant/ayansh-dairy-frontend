@@ -1,24 +1,34 @@
 import { useEffect, useState } from 'react';
+import './App.css';
+
 import BackgroundAudio from './components/BackgroundAudio';
 import DairyCatalog from './components/DairyCatalog';
-import CheckoutPage from './components/CheckoutPage';
 import Login from './components/Login';
 import JaiShreeGanesh from './components/JaiShreeGanesh';
+
 import { DAIRY_PRODUCTS } from './data/dairyProducts';
 import { fetchProducts } from './services/productApi';
-import {calculateTotalMilk} from './components/CowMilkCalculator';
-import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
-import { WhatsAppQrCard } from "./components/WhatsappQRCard";
+import { WhatsAppQrCard } from './components/WhatsappQRCard';
 
 function App() {
-  // Default view 'farm' rakha hai taaki main page Ayansh Dairy Farm khule
+  const [showIntro, setShowIntro] = useState(true);
   const [activeView, setActiveView] = useState('farm');
-  const [checkoutCart, setCheckoutCart] = useState({});
   const [user, setUser] = useState(null);
   const [products, setProducts] = useState(DAIRY_PRODUCTS);
 
+  // VA Brigade intro animation
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Fetch products in background
   useEffect(() => {
     let isMounted = true;
+
     fetchProducts({ inStock: true })
       .then((backendProducts) => {
         if (isMounted && backendProducts.length > 0) {
@@ -26,25 +36,44 @@ function App() {
         }
       })
       .catch((error) => {
-        console.warn('Using local catalog fallback:', error.message);
+        console.warn(
+          'Using local catalog fallback:',
+          error.message
+        );
       });
+
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const handleNavigateAuth = (mode) => {
-    if (mode === 'login') {
-      setActiveView('login');
-    } else {
-      setActiveView('game');
-    }
-  };
+  // VA Brigade intro screen
+  if (showIntro) {
+    return (
+      <div className="intro-screen">
+        <img
+          src="/va-brigade-emblem.png"
+          alt="VA Brigade"
+          className="intro-emblem"
+        />
+      </div>
+    );
+  }
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '30px', fontFamily: 'Arial', color: 'goldenrod', padding: '0 16px' }}>
-      <BackgroundAudio src="/Lagayi%20Dinhi%20Choliya%20Ke%20Hook_320(KoshalWorld.Com).mp3" />
-      <WhatsAppFloatingButton />
+    <div
+      style={{
+        textAlign: 'center',
+        marginTop: '30px',
+        fontFamily: 'Arial',
+        color: 'goldenrod',
+        padding: '0 16px'
+      }}
+    >
+      <BackgroundAudio
+        src="/Lagayi%20Dinhi%20Choliya%20Ke%20Hook_320(KoshalWorld.Com).mp3"
+      />
+
       {/* Farm Logo */}
       <img
         src="/FarmLogo.png"
@@ -57,67 +86,75 @@ function App() {
           margin: '0 auto'
         }}
       />
-      <h1>Ayansh Dairy Farm</h1>
-      {/*Array.from({ length: 5 }).map((j, index) => (
-        <h1 key={index}>Ayansh Dairy Farm</h1>
-      ))*/}
 
-      {/* Simple navigation buttons */}
+      <h1>Ayansh Dairy Farm</h1>
+
+      {/* Navigation */}
       <div style={{ marginBottom: '20px' }}>
         <button
           type="button"
           onClick={() => setActiveView('farm')}
-          style={{ padding: '8px 14px', marginRight: '8px', cursor: 'pointer' }}
+          style={{
+            padding: '8px 14px',
+            marginRight: '8px',
+            cursor: 'pointer'
+          }}
         >
           Dairy Catalog
         </button>
 
-        <button
+        {/* <button
           type="button"
           onClick={() => setActiveView('login')}
-          style={{ padding: '8px 14px', marginRight: '8px', cursor: 'pointer' }}
+          style={{
+            padding: '8px 14px',
+            marginRight: '8px',
+            cursor: 'pointer'
+          }}
         >
           Login
-        </button>
+        </button> */}
+        <button type="button" disabled>
+  Login
+</button>
 
-        <button
+        {/* <button
           type="button"
           onClick={() => setActiveView('game')}
-          style={{ padding: '8px 14px', cursor: 'pointer' }}
+          style={{
+            padding: '8px 14px',
+            cursor: 'pointer'
+          }}
         >
           Puzzle Game
-        </button>
+        </button> */}
+        <button type="button" disabled>
+  Puzzle Game
+</button>
       </div>
 
-      <hr style={{ maxWidth: '600px', margin: '0 auto 20px auto' }} />
+      <hr
+        style={{
+          maxWidth: '600px',
+          margin: '0 auto 20px auto'
+        }}
+      />
 
-      {/* Active view ke hisaab se component dikhana */}
+      {/* Dairy catalogue with direct WhatsApp ordering */}
       {activeView === 'farm' && (
         <>
           <DairyCatalog
             user={user}
             products={products}
-            onProceedToCheckout={(selectedCart) => {
-              setCheckoutCart(selectedCart);
-              setActiveView('checkout');
-            }}
           />
+
           <div style={{ marginTop: '24px' }}>
             <WhatsAppQrCard />
           </div>
         </>
       )}
 
-      {activeView === 'checkout' && (
-        <CheckoutPage
-          cart={checkoutCart}
-          products={products}
-          user={user}
-          onBackToCatalog={() => setActiveView('farm')}
-          onNavigateAuth={handleNavigateAuth}
-        />
-      )}
-
+      {/* Login */}
       {activeView === 'login' && (
         <Login
           onLoginSuccess={(loggedInUser) => {
@@ -125,6 +162,8 @@ function App() {
           }}
         />
       )}
+
+      {/* Puzzle Game */}
       {activeView === 'game' && (
         <JaiShreeGanesh
           onRegisterSuccess={(registeredUser) => {
@@ -134,9 +173,6 @@ function App() {
       )}
     </div>
   );
-  function trytest() {
-    console.log("Test function called");
-  }
 }
 
 export default App;

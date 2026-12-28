@@ -2,50 +2,40 @@ import React, { useState } from 'react';
 import { DAIRY_PRODUCTS } from '../data/dairyProducts';
 import ProductCard from './ProductCard';
 
-// 'user' baad mein login se aayega; abhi nahi aaya toh null rahega
-function DairyCatalog({ user = null, products = DAIRY_PRODUCTS, onProceedToCheckout = () => {} }) {
-  // Cart mein store hoga: { productId: quantity }, jaise { 1: 2, 4: 1 }
+function DairyCatalog({
+  user = null,
+  products = DAIRY_PRODUCTS
+}) {
   const [cart, setCart] = useState({});
 
-  // '+' button dabane par quantity 1 badhane ka function
+  // Add product to cart
   const handleAdd = (productId) => {
-    const updatedCart = {};
-    // Pehle purani cart ki values naye object mein copy karte hain
-    for (const id in cart) {
-      updatedCart[id] = cart[id];
-      console.log(updatedCart[id]);
-    }
-
-    // Agar product pehle se hai toh +1 karo, warna 1 se start karo
-    if (updatedCart[productId]) {
-      updatedCart[productId] = updatedCart[productId] + 1;
-    } else {
-      updatedCart[productId] = 1;
-    }
-
-    setCart(updatedCart);
+    setCart((prev) => ({
+      ...prev,
+      [productId]: (prev[productId] || 0) + 1
+    }));
   };
 
-  // '-' button dabane par quantity 1 ghatane ka function
+  // Remove product from cart
   const handleRemove = (productId) => {
-    const updatedCart = {};
-    for (const id in cart) {
-      updatedCart[id] = cart[id];
-    }
+    setCart((prev) => {
+      const updatedCart = { ...prev };
 
-    // 1 ya usse kam hone par cart se remove kar dete hain
-    if (!updatedCart[productId] || updatedCart[productId] <= 1) {
-      delete updatedCart[productId];
-    } else {
-      updatedCart[productId] = updatedCart[productId] - 1;
-    }
+      if (!updatedCart[productId] || updatedCart[productId] <= 1) {
+        delete updatedCart[productId];
+      } else {
+        updatedCart[productId] -= 1;
+      }
 
-    setCart(updatedCart);
+      return updatedCart;
+    });
   };
 
-  // Simple 'for' loop se total bill, selected items count, aur product cards banate hain
+  // Calculate cart totals and render products
   let totalAmount = 0;
   let selectedCount = 0;
+  let totalQuantity = 0;
+
   const cards = [];
 
   for (let i = 0; i < products.length; i++) {
@@ -53,8 +43,9 @@ function DairyCatalog({ user = null, products = DAIRY_PRODUCTS, onProceedToCheck
     const qty = cart[product.id] || 0;
 
     if (qty > 0) {
-      totalAmount = totalAmount + product.price * qty;
-      selectedCount = selectedCount + 1;
+      totalAmount += product.price * qty;
+      selectedCount++;
+      totalQuantity += qty;
     }
 
     cards.push(
@@ -68,53 +59,96 @@ function DairyCatalog({ user = null, products = DAIRY_PRODUCTS, onProceedToCheck
     );
   }
 
-  return (
-    <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-      <h2>Ayansh Dairy Farm</h2>
-      <p style={{ color: '#555' }}>Fresh Dairy Catalog & Cart</p>
+  // Send order details to WhatsApp
+  const handleOrderNow = () => {
+    if (selectedCount === 0) return;
 
-      {/* Agar user logged in hai toh uska naam dikhayega */}
+    const orderItems = products
+      .filter((product) => (cart[product.id] || 0) > 0)
+      .map((product) => {
+        const qty = cart[product.id];
+
+        return `${product.name} x ${qty} = ₹${product.price * qty}`;
+      });
+
+    const message = `
+Hello Ayansh Dairy Farm!
+
+I would like to place an order:
+
+${orderItems.join('\n')}
+
+Total Quantity: ${totalQuantity}
+Total Amount: ₹${totalAmount}
+
+Please confirm my order.
+
+Thank you!
+    `.trim();
+
+    // Replace with your verified business WhatsApp number
+    const whatsappNumber = '917061879129';
+
+    const whatsappUrl =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <div className="dairy-catalog">
+
+      {/* Catalog heading */}
+      <div className="catalog-header">
+        <h2>Ayansh Dairy Farm</h2>
+
+        <p>Freshness Straight From Our Farm</p>
+
+        <div className="catalog-divider"></div>
+      </div>
+
+      {/* Logged-in user */}
       {user && (
-        <p style={{ fontWeight: 'bold' }}>
-          Logged in as: {user.fullName || user.email}
-        </p>
+        <div className="catalog-user">
+          Welcome, {user.fullName || user.email}
+        </div>
       )}
 
-      {/* 10 products ke cards */}
-      <div>{cards}</div>
+      {/* Product cards */}
+      <div className="catalog-products">
+        {cards}
+      </div>
 
-      {/* Total bill summary box */}
-      <div
-        style={{
-          marginTop: '16px',
-          padding: '12px',
-          border: '1px solid #888',
-          borderRadius: '8px',
-          textAlign: 'left',
-        }}
-      >
-        <div>
-          <strong>Total Bill: ₹{totalAmount}</strong>
-        </div>
-        <div style={{ fontSize: '13px', color: '#555' }}>
-          Items selected: {selectedCount}
+      {/* Cart summary */}
+      <div className="cart-summary">
+
+        <div className="cart-heading">
+          <span>Your Shopping Cart</span>
+
+          <span className="cart-count">
+            {totalQuantity} Items
+          </span>
         </div>
 
+        <div className="cart-total">
+          <span>Total Bill</span>
+          <strong>₹{totalAmount}</strong>
+        </div>
+
+        <div className="cart-details">
+          {selectedCount} different products selected
+        </div>
+
+        {/* WhatsApp order button */}
         <button
           type="button"
           disabled={selectedCount === 0}
-          onClick={() => onProceedToCheckout(cart)}
-          style={{
-            marginTop: '10px',
-            padding: '8px 14px',
-            cursor: selectedCount === 0 ? 'not-allowed' : 'pointer',
-            fontWeight: 'bold',
-            color: 'gold',
-            backgroundColor: 'purple',   
-          }}
+          onClick={handleOrderNow}
+          className="checkout-button"
         >
-          Proceed to Checkout
+          Click to Order Now
         </button>
+
       </div>
     </div>
   );
