@@ -1,4 +1,4 @@
-export const DEFAULT_WHATSAPP_PHONE = "917061879129";
+export const DEFAULT_WHATSAPP_PHONE = "7004836252";
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Hi Vishal, I would like to order fresh milk. Please Reply";
 
