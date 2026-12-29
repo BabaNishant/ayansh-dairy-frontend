@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import { DAIRY_PRODUCTS } from '../data/dairyProducts';
 import ProductCard from './ProductCard';
 
+const PRE_LAUNCH_LABEL = 'Pre-Launch • Inquire on WhatsApp';
+
 function DairyCatalog({
   user = null,
-  products = DAIRY_PRODUCTS
+  products = DAIRY_PRODUCTS,
+  hidePrices = true,
 }) {
   const [cart, setCart] = useState({});
 
@@ -55,6 +58,8 @@ function DairyCatalog({
         quantity={qty}
         onAdd={handleAdd}
         onRemove={handleRemove}
+        hidePrice={hidePrices}
+        priceLabel={PRE_LAUNCH_LABEL}
       />
     );
   }
@@ -68,8 +73,14 @@ function DairyCatalog({
       .map((product) => {
         const qty = cart[product.id];
 
-        return `${product.name} x ${qty} = ₹${product.price * qty}`;
+        return hidePrices
+          ? `${product.name} (${product.unit}) x ${qty}`
+          : `${product.name} x ${qty} = ₹${product.price * qty}`;
       });
+
+    const pricingSummary = hidePrices
+      ? 'Please share pre-launch pricing and availability.'
+      : `Total Amount: ₹${totalAmount}`;
 
     const message = `
 Hello Ayansh Dairy Farm!
@@ -79,7 +90,7 @@ I would like to place an order:
 ${orderItems.join('\n')}
 
 Total Quantity: ${totalQuantity}
-Total Amount: ₹${totalAmount}
+${pricingSummary}
 
 Please confirm my order.
 
@@ -131,8 +142,8 @@ Thank you!
         </div>
 
         <div className="cart-total">
-          <span>Total Bill</span>
-          <strong>₹{totalAmount}</strong>
+          <span>{hidePrices ? 'Pricing' : 'Total Bill'}</span>
+          <strong>{hidePrices ? PRE_LAUNCH_LABEL : `₹${totalAmount}`}</strong>
         </div>
 
         <div className="cart-details">

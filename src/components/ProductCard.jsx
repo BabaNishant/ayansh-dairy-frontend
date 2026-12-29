@@ -1,7 +1,14 @@
 import React from 'react';
 
 // Ek single product row/card dikhane wala component
-function ProductCard({ product, quantity, onAdd, onRemove }) {
+function ProductCard({
+  product,
+  quantity,
+  onAdd,
+  onRemove,
+  hidePrice = false,
+  priceLabel = 'Pre-Launch • Inquire on WhatsApp',
+}) {
   return (
     <div
       style={{
@@ -19,7 +26,7 @@ function ProductCard({ product, quantity, onAdd, onRemove }) {
       <div>
         <strong>{product.name}</strong>
         <div style={{ fontSize: '13px', color: '#555' }}>
-          {product.unit} — ₹{product.price}<br/>
+          {product.unit} — {hidePrice ? priceLabel : `₹${product.price}`}
         </div>
       </div>
 

@@ -16,7 +16,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [products, setProducts] = useState(DAIRY_PRODUCTS);
 
-  // VA Brigade intro animation
+  // AV Brigade intro animation
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowIntro(false);
@@ -47,13 +47,13 @@ function App() {
     };
   }, []);
 
-  // VA Brigade intro screen
+  // AV Brigade intro screen
   if (showIntro) {
     return (
       <div className="intro-screen">
         <img
-          src="/va-brigade-emblem.png"
-          alt="VA Brigade"
+          src="/av-brigade-emblem.jpg"
+          alt="AV Brigade"
           className="intro-emblem"
         />
       </div>

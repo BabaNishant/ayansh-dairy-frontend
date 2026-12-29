@@ -187,7 +187,7 @@
 }
 
 /* =================================
-   VA BRIGADE CINEMATIC INTRO
+   AV BRIGADE CINEMATIC INTRO
 ================================= */
 
 .intro-screen {
@@ -212,7 +212,7 @@
   animation: introFadeOut 2.7s ease forwards;
 }
 
-/* Circular VA Brigade emblem */
+/* Circular AV Brigade emblem */
 .intro-emblem {
   width: min(75vw, 380px);
   height: auto;
