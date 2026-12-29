@@ -111,9 +111,13 @@ Thank you!
 
       {/* Catalog heading */}
       <div className="catalog-header">
-        <h2>Ayansh Dairy Farm</h2>
+        <h2>{hidePrices ? 'Upcoming Dairy Range' : 'Ayansh Dairy Farm'}</h2>
 
-        <p>Freshness Straight From Our Farm</p>
+        <p>
+          {hidePrices
+            ? 'Select products below to inquire ahead of launch'
+            : 'Freshness Straight From Our Farm'}
+        </p>
 
         <div className="catalog-divider"></div>
       </div>
