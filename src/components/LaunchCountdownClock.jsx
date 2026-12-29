@@ -51,9 +51,10 @@ function LaunchCountdownClock({ targetMs = LAUNCH_TARGET_MS }) {
     );
   }
 
-  // Decrementing angle: ticks backward each second (59 -> 0 toward 12 o'clock)
-  const secondsAngle = timeLeft.seconds * 6;
-  const minutesAngle = (timeLeft.minutes + timeLeft.seconds / 60) * 6;
+  // Clockwise hand angles while the digital countdown ticks down (59 -> 0)
+  const elapsedSeconds = (60 - timeLeft.seconds) % 60;
+  const secondsAngle = elapsedSeconds * 6;
+  const minutesAngle = ((60 - (timeLeft.minutes + timeLeft.seconds / 60)) % 60) * 6;
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
   const progressOffset = circumference * (1 - timeLeft.seconds / 60);
